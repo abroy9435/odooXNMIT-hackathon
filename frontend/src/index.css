@@ -1,86 +1,128 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /**
- * Design tokens from docs/06-ui-spec.md. Every colour is a custom property so
- * no component hard-codes one and the dark theme is a single override block.
+ * Dayflow brand system.
+ *
+ * The signature accent is a deep cyan-teal rather than the indigo every other
+ * dashboard reaches for — it stays distinct from the green used for success,
+ * which matters here because "approved" and "primary action" sit side by side
+ * throughout the time-off screens.
+ *
+ * Headings use Outfit; body and UI use Inter. Every colour is a custom
+ * property, so no component hard-codes one and the dark theme is a single
+ * override block.
  */
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 224 20% 12%;
+    --foreground: 200 25% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 224 20% 12%;
+    --card-foreground: 200 25% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 224 20% 12%;
+    --popover-foreground: 200 25% 11%;
 
-    --primary: 243 75% 59%;
+    /* Signature accent */
+    --primary: 188 94% 30%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 224 20% 20%;
+    /* Warm counterpoint, used sparingly for highlights and the logo mark */
+    --brand-warm: 25 95% 58%;
+    --brand-warm-foreground: 0 0% 100%;
 
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 9% 46%;
+    --secondary: 200 20% 96%;
+    --secondary-foreground: 200 25% 20%;
 
-    --accent: 243 75% 96%;
-    --accent-foreground: 243 60% 35%;
+    --muted: 200 20% 96%;
+    --muted-foreground: 200 12% 44%;
+
+    --accent: 188 60% 95%;
+    --accent-foreground: 188 90% 22%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --success: 142 71% 40%;
+    --success: 152 62% 36%;
     --success-foreground: 0 0% 100%;
 
-    --warning: 38 92% 50%;
-    --warning-foreground: 30 40% 15%;
+    --warning: 38 92% 48%;
+    --warning-foreground: 30 45% 14%;
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 243 75% 59%;
+    --border: 200 16% 90%;
+    --input: 200 16% 88%;
+    --ring: 188 94% 30%;
 
-    --radius: 0.75rem;
+    --radius: 0.875rem;
+
+    /* Hero and feature surfaces on the landing page */
+    --brand-gradient: linear-gradient(
+      135deg,
+      hsl(188 94% 30%) 0%,
+      hsl(196 90% 38%) 45%,
+      hsl(172 70% 40%) 100%
+    );
+    --surface-glow: radial-gradient(
+      60% 55% at 50% 0%,
+      hsl(188 80% 92% / 0.9) 0%,
+      transparent 70%
+    );
   }
 
   .dark {
-    --background: 224 24% 8%;
-    --foreground: 220 14% 94%;
+    --background: 200 30% 7%;
+    --foreground: 200 15% 94%;
 
-    --card: 224 22% 11%;
-    --card-foreground: 220 14% 94%;
+    --card: 200 26% 10%;
+    --card-foreground: 200 15% 94%;
 
-    --popover: 224 22% 11%;
-    --popover-foreground: 220 14% 94%;
+    --popover: 200 26% 10%;
+    --popover-foreground: 200 15% 94%;
 
-    --primary: 243 75% 68%;
-    --primary-foreground: 224 24% 8%;
+    /* Lifted so it keeps contrast against the dark ground */
+    --primary: 184 80% 45%;
+    --primary-foreground: 200 30% 7%;
 
-    --secondary: 224 16% 18%;
-    --secondary-foreground: 220 14% 94%;
+    --brand-warm: 25 92% 62%;
+    --brand-warm-foreground: 200 30% 7%;
 
-    --muted: 224 16% 18%;
-    --muted-foreground: 220 9% 62%;
+    --secondary: 200 20% 16%;
+    --secondary-foreground: 200 15% 94%;
 
-    --accent: 243 40% 22%;
-    --accent-foreground: 243 75% 85%;
+    --muted: 200 20% 16%;
+    --muted-foreground: 200 10% 62%;
+
+    --accent: 188 45% 18%;
+    --accent-foreground: 184 80% 78%;
 
     --destructive: 0 63% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --success: 142 60% 45%;
-    --success-foreground: 0 0% 100%;
+    --success: 152 52% 44%;
+    --success-foreground: 200 30% 7%;
 
     --warning: 38 85% 55%;
-    --warning-foreground: 30 40% 12%;
+    --warning-foreground: 30 45% 12%;
 
-    --border: 224 16% 20%;
-    --input: 224 16% 20%;
-    --ring: 243 75% 68%;
+    --border: 200 18% 20%;
+    --input: 200 18% 22%;
+    --ring: 184 80% 45%;
+
+    --brand-gradient: linear-gradient(
+      135deg,
+      hsl(188 70% 26%) 0%,
+      hsl(196 65% 30%) 45%,
+      hsl(172 55% 30%) 100%
+    );
+    --surface-glow: radial-gradient(
+      60% 55% at 50% 0%,
+      hsl(188 60% 20% / 0.75) 0%,
+      transparent 70%
+    );
   }
 }
 
@@ -94,17 +136,78 @@
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
-  /* Never rely on the browser default here — a focus ring that disappears
-     makes the whole app unusable by keyboard. */
+  /* Headings carry the display face; everything else stays Inter. */
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Outfit', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* A focus ring that disappears makes the app unusable by keyboard. */
   :focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Figures line up in every table that shows money or hours. */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .brand-gradient {
+    background-image: var(--brand-gradient);
+  }
+
+  .brand-text-gradient {
+    background-image: var(--brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Hairline grid used behind the landing hero. */
+  .grid-backdrop {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.6) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.6) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(70% 60% at 50% 0%, black 0%, transparent 75%);
   }
 }
 
 @layer utilities {
-  /* Wide tables scroll inside their own container so the page body never
+  /* Wide content scrolls inside its own container so the page body never
      scrolls sideways. */
   .table-scroll {
     @apply w-full overflow-x-auto;
+  }
+
+  .animate-rise {
+    animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect a user's reduced-motion preference rather than animating regardless. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -6,6 +6,7 @@ import { api, ApiError } from '@/lib/api';
 import { cn, formatMinutes, formatTime, initials } from '@/lib/utils';
 import { useAuth } from '@/features/auth/auth-context';
 import type { CurrentSession } from '@/types/api';
+import { LogoMark } from '@/components/brand/logo';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
@@ -18,7 +19,8 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Employees', end: true },
+  { to: '/dashboard', label: 'Dashboard', end: true },
+  { to: '/employees', label: 'Employees', end: true },
   { to: '/attendance', label: 'Attendance', end: false },
   { to: '/time-off', label: 'Time Off', end: false },
 ];
@@ -33,15 +35,13 @@ export function AppShell() {
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6">
-          <NavLink to="/" className="flex shrink-0 items-center gap-2">
+          <NavLink to="/dashboard" className="flex shrink-0 items-center gap-2.5">
             {company?.logoUrl ? (
-              <img src={company.logoUrl} alt="" className="h-8 w-8 rounded-md object-cover" />
+              <img src={company.logoUrl} alt="" className="h-8 w-8 rounded-lg object-cover" />
             ) : (
-              <span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground">
-                {company?.code ?? 'DF'}
-              </span>
+              <LogoMark />
             )}
-            <span className="hidden text-sm font-semibold sm:block">
+            <span className="hidden font-display text-sm font-bold tracking-tight sm:block">
               {company?.name ?? 'Dayflow'}
             </span>
           </NavLink>
@@ -110,7 +110,7 @@ export function AppShell() {
                 <DropdownMenuItem
                   onSelect={() => {
                     signOut();
-                    navigate('/signin');
+                    navigate('/');
                   }}
                 >
                   <LogOut />
