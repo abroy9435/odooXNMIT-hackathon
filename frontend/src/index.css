@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Design tokens from docs/06-ui-spec.md. Every colour is a custom property so
+ * no component hard-codes one and the dark theme is a single override block.
+ */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 224 20% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 20% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 20% 12%;
+
+    --primary: 243 75% 59%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 224 20% 20%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 243 75% 96%;
+    --accent-foreground: 243 60% 35%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 30 40% 15%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 243 75% 59%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 224 24% 8%;
+    --foreground: 220 14% 94%;
+
+    --card: 224 22% 11%;
+    --card-foreground: 220 14% 94%;
+
+    --popover: 224 22% 11%;
+    --popover-foreground: 220 14% 94%;
+
+    --primary: 243 75% 68%;
+    --primary-foreground: 224 24% 8%;
+
+    --secondary: 224 16% 18%;
+    --secondary-foreground: 220 14% 94%;
+
+    --muted: 224 16% 18%;
+    --muted-foreground: 220 9% 62%;
+
+    --accent: 243 40% 22%;
+    --accent-foreground: 243 75% 85%;
+
+    --destructive: 0 63% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 60% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 85% 55%;
+    --warning-foreground: 30 40% 12%;
+
+    --border: 224 16% 20%;
+    --input: 224 16% 20%;
+    --ring: 243 75% 68%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Never rely on the browser default here — a focus ring that disappears
+     makes the whole app unusable by keyboard. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer utilities {
+  /* Wide tables scroll inside their own container so the page body never
+     scrolls sideways. */
+  .table-scroll {
+    @apply w-full overflow-x-auto;
+  }
+}
