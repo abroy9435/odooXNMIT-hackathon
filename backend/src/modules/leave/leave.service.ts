@@ -1,6 +1,6 @@
 import { AttendanceStatus, LeaveStatus, type Prisma, Role } from '@prisma/client';
 import type { AuthContext } from '../../middleware/auth';
-import { prisma } from '../../lib/prisma';
+import { prisma, TRANSACTION_OPTIONS } from '../../lib/prisma';
 import { businessRule, conflict, forbidden, notFound } from '../../utils/errors';
 import { formatDate, parseDate, workingDatesInRange } from '../../utils/dates';
 import { days as formatDays, toDecimal } from '../../utils/money';
@@ -264,7 +264,7 @@ export async function approveRequest(
         update: { status: AttendanceStatus.LEAVE },
       });
     }
-  });
+  }, TRANSACTION_OPTIONS);
 
   return getRequest(auth, requestId);
 }

@@ -75,8 +75,16 @@ export async function seedLeaveAllocations(
   companyId: string,
   employeeId: string,
   year: number = new Date().getUTCFullYear(),
+  /**
+   * Pre-fetched leave types. Passing them saves a round trip inside the
+   * transaction, which matters against a remote database where every query
+   * costs real latency. Company signup omits it, because the types are
+   * created in the same transaction and cannot be read before it opens.
+   */
+  preloadedTypes?: { id: string; defaultAllocationDays: Prisma.Decimal | null }[],
 ): Promise<void> {
-  const leaveTypes = await tx.leaveType.findMany({ where: { companyId } });
+  const leaveTypes =
+    preloadedTypes ?? (await tx.leaveType.findMany({ where: { companyId } }));
 
   const allocations = leaveTypes
     .filter((type) => type.defaultAllocationDays !== null)

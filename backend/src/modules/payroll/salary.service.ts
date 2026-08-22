@@ -1,6 +1,6 @@
 import { Role } from '@prisma/client';
 import type { AuthContext } from '../../middleware/auth';
-import { prisma } from '../../lib/prisma';
+import { prisma, TRANSACTION_OPTIONS } from '../../lib/prisma';
 import { forbidden, notFound } from '../../utils/errors';
 import { money, toDecimal } from '../../utils/money';
 import { computeSalaryBreakdown, toComponentRows } from './payroll.service';
@@ -131,7 +131,7 @@ export async function upsertSalary(
     // structure internally inconsistent.
     await tx.salaryComponent.deleteMany({ where: { salaryStructureId: structure.id } });
     await tx.salaryComponent.createMany({ data: toComponentRows(breakdown, structure.id) });
-  });
+  }, TRANSACTION_OPTIONS);
 
   return getSalary(auth, employeeId);
 }

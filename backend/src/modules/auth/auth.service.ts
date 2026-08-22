@@ -1,5 +1,5 @@
 import { Role } from '@prisma/client';
-import { prisma } from '../../lib/prisma';
+import { prisma, TRANSACTION_OPTIONS } from '../../lib/prisma';
 import { signToken } from '../../middleware/auth';
 import { conflict, invalidCredentials, notFound } from '../../utils/errors';
 import { hashPassword, verifyPassword } from '../../utils/password';
@@ -103,7 +103,7 @@ export async function registerCompany(input: RegisterCompanyInput) {
     await seedLeaveAllocations(tx, company.id, employee.id, joiningDate.getUTCFullYear());
 
     return { company, user, employee };
-  });
+  }, TRANSACTION_OPTIONS);
 
   const token = signToken({
     userId: result.user.id,

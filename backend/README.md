@@ -53,6 +53,38 @@ The API listens on `http://localhost:4000`. `GET /health` needs no auth.
 
 ---
 
+## Connecting to Supabase
+
+Use the **Session pooler** string from the Supabase dashboard
+(Connect → Session pooler), not the direct connection:
+
+```
+postgresql://postgres.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres
+```
+
+Two traps worth knowing:
+
+**The direct host is IPv6-only.** `db.<project-ref>.supabase.co` resolves to an
+AAAA record only. On a network without IPv6 you get `ENETUNREACH` and Prisma
+reports `P1001: Can't reach database server`. The pooler host resolves to IPv4
+and is the fix. Note the pooler username is `postgres.<project-ref>` — the plain
+`postgres` username only works on the direct connection.
+
+**Session mode, not transaction mode.** Port 6543 is transaction pooling, which
+cannot run migrations — Prisma needs to issue DDL and prepared statements.
+Port 5432 on the same pooler host is session mode and handles both the app and
+migrations, so one URL is enough.
+
+If `P1001` persists on a correct string, check the port is not firewalled:
+
+```bash
+curl -v telnet://aws-0-<region>.pooler.supabase.com:5432
+```
+
+Campus and office networks routinely block 5432 and 6543 outbound. If that host
+answers on 443 but hangs on 5432, the network is the problem, not the config —
+use a mobile hotspot, or run Postgres locally.
+
 ## Demo accounts
 
 `npm run db:seed` creates the company **Odoo India** with eight employees.

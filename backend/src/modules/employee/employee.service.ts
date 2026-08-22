@@ -1,6 +1,6 @@
 import { type Prisma, Role } from '@prisma/client';
 import type { AuthContext } from '../../middleware/auth';
-import { prisma } from '../../lib/prisma';
+import { prisma, TRANSACTION_OPTIONS } from '../../lib/prisma';
 import { badRequest, conflict, forbidden, notFound } from '../../utils/errors';
 import { generateTemporaryPassword, hashPassword } from '../../utils/password';
 import { parseDate, today } from '../../utils/dates';
@@ -127,6 +127,14 @@ export async function createEmployee(auth: AuthContext, input: CreateEmployeeInp
   const temporaryPassword = generateTemporaryPassword();
   const passwordHash = await hashPassword(temporaryPassword);
 
+  // Read outside the transaction and pass in. Leave types are static per
+  // company, so fetching them here costs nothing and removes a round trip from
+  // inside the transaction window.
+  const leaveTypes = await prisma.leaveType.findMany({
+    where: { companyId: auth.companyId },
+    select: { id: true, defaultAllocationDays: true },
+  });
+
   // The Login ID serial is derived from a count, so a concurrent onboarding can
   // claim the same value between generation and insert. Retrying is cheaper and
   // simpler than locking the table for what is a rare collision.
@@ -181,7 +189,13 @@ export async function createEmployee(auth: AuthContext, input: CreateEmployeeInp
         include: { department: true, user: { select: { loginId: true, role: true } } },
       });
 
-      await seedLeaveAllocations(tx, auth.companyId, created.id);
+      await seedLeaveAllocations(
+        tx,
+        auth.companyId,
+        created.id,
+        new Date().getUTCFullYear(),
+        leaveTypes,
+      );
 
       if (input.monthlyWage !== undefined) {
         const breakdown = computeSalaryBreakdown({
@@ -208,7 +222,7 @@ export async function createEmployee(auth: AuthContext, input: CreateEmployeeInp
       }
 
       return created;
-    }),
+    }, TRANSACTION_OPTIONS),
   );
 
   return {
