@@ -78,6 +78,20 @@ function mapError(error: unknown): {
     };
   }
 
+  // A database that is down is not a bug in the request. Without this the
+  // raw Prisma error — file paths, query internals and all — is what the user
+  // sees on the sign-in form.
+  if (
+    error instanceof Prisma.PrismaClientInitializationError ||
+    error instanceof Prisma.PrismaClientRustPanicError
+  ) {
+    return {
+      status: 503,
+      code: 'INTERNAL',
+      message: 'The database is temporarily unreachable. Please try again in a moment.',
+    };
+  }
+
   if (error instanceof Prisma.PrismaClientKnownRequestError) {
     switch (error.code) {
       case 'P2002': {
