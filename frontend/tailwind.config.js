@@ -11,6 +11,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Outfit', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: 'hsl(var(--border))',
@@ -21,6 +22,11 @@ export default {
         primary: {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))',
+        },
+        brand: {
+          DEFAULT: 'hsl(var(--primary))',
+          warm: 'hsl(var(--brand-warm))',
+          'warm-foreground': 'hsl(var(--brand-warm-foreground))',
         },
         secondary: {
           DEFAULT: 'hsl(var(--secondary))',
@@ -59,6 +65,11 @@ export default {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
+      },
+      boxShadow: {
+        card: '0 1px 2px 0 hsl(200 25% 11% / 0.04), 0 1px 3px 0 hsl(200 25% 11% / 0.06)',
+        lift: '0 8px 24px -6px hsl(200 25% 11% / 0.12), 0 2px 6px -2px hsl(200 25% 11% / 0.08)',
+        glow: '0 0 0 1px hsl(var(--primary) / 0.16), 0 12px 32px -8px hsl(var(--primary) / 0.28)',
       },
       keyframes: {
         'accordion-down': {
