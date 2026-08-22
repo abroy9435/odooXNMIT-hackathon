@@ -37,17 +37,26 @@ export interface ButtonProps
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, loading = false, children, disabled, ...props }, ref) => {
-    const Comp = asChild ? Slot : 'button';
+    const classes = cn(buttonVariants({ variant, size, className }));
+
+    // Radix Slot accepts exactly one element child, so the spinner must not be
+    // injected alongside `children` here — doing so throws at runtime even
+    // when `loading` is false, because null still counts as a second child.
+    // An asChild button wraps something like a Link, which has no loading
+    // state of its own, so there is nothing to show anyway.
+    if (asChild) {
+      return (
+        <Slot className={classes} ref={ref} {...props}>
+          {children}
+        </Slot>
+      );
+    }
+
     return (
-      <Comp
-        className={cn(buttonVariants({ variant, size, className }))}
-        ref={ref}
-        disabled={disabled || loading}
-        {...props}
-      >
+      <button className={classes} ref={ref} disabled={disabled || loading} {...props}>
         {loading ? <Loader2 className="animate-spin" aria-hidden /> : null}
         {children}
-      </Comp>
+      </button>
     );
   },
 );
