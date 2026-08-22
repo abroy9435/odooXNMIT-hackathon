@@ -33,6 +33,7 @@ Read in order — each doc builds on the previous one.
 | 04 | [API Contract](docs/04-api-contract.md) | Every endpoint, its shape, and who may call it |
 | 05 | [App Flow](docs/05-app-flow.md) | Screen-to-screen user journeys per role |
 | 06 | [UI Specification](docs/06-ui-spec.md) | Screen-by-screen breakdown from the wireframes |
+| 07 | [Deployment](docs/07-deployment.md) | Vercel config, env vars, and why there are two database URLs |
 
 ## Tech stack
 

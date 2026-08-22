@@ -8,7 +8,13 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+  // Runtime connection. On serverless this must be the transaction pooler
+  // (port 6543) with ?pgbouncer=true, or concurrent invocations exhaust the
+  // database's connection limit.
   url      = env("DATABASE_URL")
+  // Migrations need a real session — transaction pooling cannot run DDL.
+  // Point this at the session pooler on port 5432.
+  directUrl = env("DIRECT_URL")
 }
 
 // ---------------------------------------------------------------- enums
